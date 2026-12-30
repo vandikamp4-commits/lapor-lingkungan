@@ -90,7 +90,7 @@ export default async function HomePage() {
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
             {recent.slice(0, 6).map((r) => (
-              <Link key={r.ticket_code} href={`/laporan/${encodeURIComponent(r.ticket_code)}`} style={{ textDecoration: 'none', background: '#fffef9', border: '1px solid #dfddd4', borderRadius: '10px', padding: '14px', color: 'inherit', display: 'block' }}>
+              <Link key={r.ticket_code} href={`/lacak?ticket=${encodeURIComponent(r.ticket_code)}`} style={{ textDecoration: 'none', background: '#fffef9', border: '1px solid #dfddd4', borderRadius: '10px', padding: '14px', color: 'inherit', display: 'block' }}>
                 <div style={{ fontSize: '11px', fontWeight: '600', color: '#6b7168' }}>{r.category}</div>
                 <div style={{ fontWeight: '600', fontSize: '15px', margin: '6px 0 4px', lineHeight: '1.35' }}>{r.title}</div>
                 <div style={{ fontSize: '12.5px', color: '#6b7168' }}>
