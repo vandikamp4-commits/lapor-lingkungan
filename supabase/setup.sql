@@ -17,6 +17,7 @@ create table if not exists reports (
   ticket_code text unique not null,
   reporter_name text,
   reporter_email text,
+  reporter_phone text,
   title text not null,
   description text,
   category text not null,
@@ -66,10 +67,10 @@ create policy "service_role_read_all" on reports
   for select
   using ( auth.role() = 'service_role' );
 
--- Insert laporan: warga boleh insert data laporan (anonymous boleh).
+-- Insert laporan: siapa pun (termasuk anonim) boleh mengirim laporan.
 create policy "warga_insert_report" on reports
   for insert
-  with check ( auth.role() = 'authenticated' );
+  with check ( true );
 
 -- Update laporan: hanya pemilik atau service role.
 create policy "owner_update_own_report" on reports

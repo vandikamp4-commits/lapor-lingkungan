@@ -25,7 +25,7 @@ export async function POST(request) {
   const description = (body.description || '').trim();
   const reporterName = (body.reporterName || '').trim() || 'Warga Anonim';
   const reporterPhone = (body.reporterPhone || '').trim() || null;
-  const anonymous = body.anonymous ? 1 : 0;
+  const anonymous = !!body.anonymous;
   const isPrivate = body.is_private ? 1 : 0;
 
   if (title.length < 5) return NextResponse.json({ error: 'Judul kerusakan minimal 5 karakter.' }, { status: 400 });

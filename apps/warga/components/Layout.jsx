@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, ShieldCheck, X } from './icons.jsx';
-import { STAFF_LOGIN_URL } from '@shared/lib/urls.js';
+import { STAFF_LOGIN_URL } from '@/lib/urls.js';
 
 const NAV = [
   { to: '/', label: 'Beranda', end: true },
