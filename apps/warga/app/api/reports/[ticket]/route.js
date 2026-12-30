@@ -9,7 +9,8 @@ function maskReporterName(name) {
 }
 
 export async function GET(request, { params }) {
-  const ticket = decodeURIComponent(params.ticket || '').trim();
+  const resolvedParams = await params;
+  const ticket = decodeURIComponent(resolvedParams.ticket || '').trim();
   if (!ticket) {
     return NextResponse.json({ error: 'Kode tiket wajib diisi.' }, { status: 400 });
   }
