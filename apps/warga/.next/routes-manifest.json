@@ -21,7 +21,16 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/api/reports/[ticket]",
+      "regex": "^/api/reports/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPticket": "nxtPticket"
+      },
+      "namedRegex": "^/api/reports/(?<nxtPticket>[^/]+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -52,6 +61,18 @@
       "regex": "^/api/reports(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/reports(?:/)?$"
+    },
+    {
+      "page": "/lacak",
+      "regex": "^/lacak(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/lacak(?:/)?$"
+    },
+    {
+      "page": "/lapor",
+      "regex": "^/lapor(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/lapor(?:/)?$"
     }
   ],
   "dataRoutes": [],
