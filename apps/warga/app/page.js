@@ -1,10 +1,15 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { Inbox, Clock, CheckCircle, MapPin, ArrowRight } from '../components/icons.jsx';
 
 export const revalidate = 60;
 
 async function getPublicReports() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ''}/api/public/reports`, {
+  const h = await headers();
+  const host = h.get('host');
+  const proto = h.get('x-forwarded-proto') || 'https';
+  const base = host ? `${proto}://${host}` : (process.env.NEXT_PUBLIC_BASE_URL || '');
+  const res = await fetch(`${base}/api/public/reports`, {
     cache: 'no-store',
   });
   if (!res.ok) return { reports: [], stats: { total: 0, proses: 0, selesai: 0 } };
