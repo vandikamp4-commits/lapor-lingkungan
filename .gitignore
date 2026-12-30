@@ -1,25 +1,11 @@
 node_modules/
-dist/
-.tmp/
-
-# runtime logs
+.DS_Store
 *.log
 
-# database & uploads (data runtime, bukan kode)
-data/
-uploads/
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
+# Next.js
+.next/
+out/
 
-# local env / secrets
-.env
-.env.*
-!.env.example
-
-# OS junk
-.DS_Store
-Thumbs.db
+# app warga
+apps/warga/node_modules/
+apps/warga/.next/
